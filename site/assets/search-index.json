@@ -48,5 +48,15 @@
     "tags": "geospatial coordinates",
     "maturity": "stable",
     "maintainers": "@maxrjones @emmanuelmathot @kylebarron"
+  },
+  {
+    "uuid": "f7941be5-3c4a-43ef-ba88-f3fd2712ac2a",
+    "name": "lan",
+    "namespace_key": "lan:",
+    "title": "Language Localization Convention for Zarr",
+    "description": "This convention lets a Zarr node carry its natural-language attribute values in several languages. It encodes the language localisation package of the ISO 19115-1 conceptual model.",
+    "tags": "localisation attributes",
+    "maturity": "proposed",
+    "maintainers": "@pvanlaake"
   }
 ]
