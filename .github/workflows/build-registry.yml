@@ -22,6 +22,10 @@ permissions:
   pull-requests: write
   issues: write
 
+concurrency:
+  group: build-registry
+  cancel-in-progress: false
+  
 jobs:
   # ── Label and comment on new submission PRs ──────────────────────────────
   stage-submission:
@@ -273,6 +277,7 @@ jobs:
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add site/staged.json site/catalog.json site/deprecated.json site/assets/search-index.json
           git diff --staged --quiet || git commit -m "Rebuild all catalogs [bot]"
+          git pull --rebase -X theirs origin main
           git push
 
       - name: Setup Pages
@@ -330,6 +335,7 @@ jobs:
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add registry/ submissions/
           git commit -m "Accept submitted conventions [bot]"
+          git pull --rebase -X theirs origin main
           git push
 
   build-catalogs:
@@ -410,6 +416,7 @@ jobs:
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add site/catalog.json site/deprecated.json site/assets/search-index.json
           git diff --staged --quiet || git commit -m "Rebuild catalogs and search index [bot]"
+          git pull --rebase -X theirs origin main
           git push
 
   deploy-pages:
