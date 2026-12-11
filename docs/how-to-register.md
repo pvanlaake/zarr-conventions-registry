@@ -9,6 +9,7 @@ and background.
 
 Register a convention when:
 
+- You have a convention that implements some functionality of general use
 - You have a specification document that is publicly accessible
 - You have a JSON schema for the convention's metadata
 - At least one implementation exists or is in active development
@@ -33,16 +34,17 @@ URL or a malformed JSON entry, not for design disagreements.
 
 ## Versioning
 
-A convention is identified by its UUID, which is assigned by the convention
-author and never changes. A new UUID is for a new convention only.
+A convention is identified by its UUID, which is assigned by you as the 
+convention author and never changes. A new UUID is for a new convention only.
 
 Versioning is optional, as in the
 [zarr-conventions specification](https://github.com/zarr-conventions/zarr-conventions-spec).
 A versioned convention carries its version in the schema URL (for example
 `.../v1/schema.json`), and the registry records each released version in the
 `versions` array of the convention's entry: a `version` label with the
-`schema_url` and `spec_url` of that version. Any version, including a new
-major version that breaks compatibility, is added to the existing entry by a
+`schema_url` and `spec_url` of that version. A submission carries one version,
+which becomes the first entry. Any further version, including a new major
+version that breaks compatibility, is added to the existing entry by a
 modification PR. Existing entries in `versions` are never changed or removed.
 The `schema_url` of every version is unique in the registry and should be a
 permanent reference (a release tag or commit), not a moving branch.

@@ -11,16 +11,19 @@ Anyone can submit a convention for registration. There is no affiliation require
 
 A submission is likely to be accepted if:
 
+- The convention has a clear purpose and a non-trivial functionality
 - The convention has a publicly accessible, stable specification document
 - The convention has a JSON schema
+- The convention has at least one example that validates against its own schema
+- The convention has been publicly released with a stable URL
 - The namespace key does not conflict with an existing registered convention
   (unless the submission supersedes it, in which case add a `supersedes` field)
 - At least one implementation exists or is in active development
 - The submitter is reachable as a maintainer.
 
-A submission may be rejected if the specification is inaccessible, the JSON is
-malformed, or the convention duplicates an existing one without meaningful
-differentiation and without a `supersedes` relationship.
+A submission may be rejected if the specification is inaccessible, the schema is
+malformed, the examples do not validate, or the convention duplicates an existing
+one without meaningful differentiation and without a `supersedes` relationship.
 
 The registry is a discovery tool, not a gatekeeper. Submissions are reviewed on the
 basis of their additional functionality compared to the existing set of conventions.
@@ -57,13 +60,9 @@ Use the template below, filling in all mandatory fields.
   },
   "title": "My Convention — Full Human-Readable Title",
   "description": "One paragraph describing what this convention encodes and why it exists.",
-  "versions": [
-    {
-      "version": "v0.1",
-      "schema_url": "https://raw.githubusercontent.com/your-org/your-repo/v0.1/schema.json",
-      "spec_url": "https://github.com/your-org/your-repo/blob/v0.1/spec.md"
-    }
-  ],
+  "version": "v0.1",
+  "schema_url": "https://raw.githubusercontent.com/your-org/your-repo/v0.1/schema.json",
+  "spec_url": "https://github.com/your-org/your-repo/blob/v0.1/spec.md",
   "maintainers": [
     "@your-github-handle"
   ],
@@ -77,14 +76,15 @@ Use the template below, filling in all mandatory fields.
 }
 ```
 
-**Mandatory fields:** `uuid`, `name`, `namespace`, `description`, `versions`,
-`maintainers`.
+**Mandatory fields:** `uuid`, `name`, `namespace`, `description`, `schema_url`,
+`spec_url`, `maintainers`.
 
-`versions` lists the released versions of the convention. Each entry has a
-`schema_url` and a `spec_url`, and a `version` label if the convention is
-versioned; the label must match the version in the schema URL. An unversioned
-convention has one entry without a `version` label. Use permanent URLs (a
-release tag or commit) and make each `schema_url` unique in the registry.
+A submission describes one version of the convention: `version` (the label, which
+must match the version in the schema URL), `schema_url` and `spec_url`. Omit
+`version` if the convention is unversioned. Use permanent URLs (a release tag or
+commit); each `schema_url` must be unique in the registry. On acceptance the
+registry stores these three fields as the first entry of the convention's
+`versions` array; later versions are added by a modification PR.
 
 **Do not set** `registered` or `status_changed` — these are added by the CDG on merge.
 

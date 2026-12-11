@@ -36,7 +36,13 @@ const deprecated = all
 // ── Staged entries ────────────────────────────────────────────────────────
 const today = new Date().toISOString().split("T")[0];
 const staged = loadDir("submissions")
-  .map((e) => ({ ...e, submitted: e.submitted || today }))
+  .map(({ version, schema_url, spec_url, ...e }) => ({
+    ...e,
+    versions: [
+      { ...(version !== undefined && { version }), schema_url, spec_url },
+    ],
+    submitted: e.submitted || today,
+  }))
   .sort((a, b) => (a.name || "").localeCompare(b.name || ""));
 
 // ── Write outputs ─────────────────────────────────────────────────────────

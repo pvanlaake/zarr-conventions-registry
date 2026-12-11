@@ -15,7 +15,7 @@ Select the type of PR by deleting the sections that do not apply.
 - [ ] I have generated a UUID and used it as both the filename and the `uuid` field
 - [ ] The file is in `submissions/` and named `{uuid}.json`
 - [ ] The file validates against `schema/convention.schema.json`
-- [ ] The `spec_url` and `schema_url` of every entry in `versions` point to publicly accessible, permanent URLs (a release tag or commit)
+- [ ] `schema_url` and `spec_url` point to publicly accessible, permanent URLs (a release tag or commit)
 - [ ] `namespace.key` does not conflict with any existing registered convention
 - [ ] I have not set `registered` or `status_changed` (these are set by the CDG on merge)
 - [ ] I have read the [registration guidelines](../submissions/README.md)

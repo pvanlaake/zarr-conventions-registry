@@ -1,6 +1,6 @@
 # Convention composability
 
-Zarr conventions are designed to be combined. A single Zarr array may
+Zarr conventions are designed to be combined. A single Zarr node may
 declare multiple conventions, each responsible for a different aspect of
 describing the data. This page explains how composability works in practice
 and how to reason about convention interactions.
@@ -15,9 +15,9 @@ for registered conventions since it is the most stable identifier:
 ```json
 {
   "zarr_conventions": [
-    { "uuid": "uuid-of-spatial" },
-    { "uuid": "uuid-of-proj" },
-    { "uuid": "uuid-of-multiscales" }
+    { "uuid": "uuid-of-conv-A" },
+    { "uuid": "uuid-of-conv-B" },
+    { "uuid": "uuid-of-conv-C" }
   ]
 }
 ```
@@ -35,14 +35,14 @@ staging phase though).
 
 Co-occurrence without dependency is also valid and requires no declaration:
 two conventions may both be present in a store without either depending on
-the other. A store that uses both `multiscales` and `spatial` may declare both
+the other. A store that uses both `proj` and `spatial` may declare both
 without either convention referencing the other, if they operate on
 independent aspects of the data.
 
 ## Attribute namespaces and conflicts
 
 Conventions avoid attribute name conflicts through namespacing. A prefixed
-convention like `proj:` owns all attributes beginning with `proj:`. A nested
+convention like `lan` owns all attributes beginning with `lan:`. A nested
 convention like `cs` owns the `cs` key. Conventions are designed so that
 their attribute namespaces do not overlap.
 
@@ -79,7 +79,12 @@ existing stores without breaking existing readers.
 
 ## Versioning and compatibility
 
-When a convention declares a version, semantic versioning rules apply:
+When a convention declares a version, semantic versioning rules apply.
+Full semantic versioning is not required. Simple integer versioning is
+allowed, as is `MAJOR.MINOR` versioning. Changes at the `MAJOR` version
+number imply that the new version of the convention has breaking changes.
+Changes at the `MINOR` version imply additive changes in the convention that
+the reader of an older version can safely ignore:
 
 - A reader implementing version `1.2.0` of a convention can safely read
   data written with any `1.x.y` version
@@ -87,9 +92,11 @@ When a convention declares a version, semantic versioning rules apply:
   with version `2.0.0` — a major version change is a breaking change.
 
 The version of a convention is not a field of the `zarr_conventions` entry; it
-is carried by the schema URL. Data producers should therefore include the
-versioned schema URL in the attribute where precision matters. The registry
-maps that URL to the convention's UUID and version:
+is carried by the schema URL. The convention may also have an attribute
+`version` that explicitly gives the version of the convention. Data producers
+should therefore include the versioned schema URL in the attribute where
+precision matters. The registry maps that URL to the convention's UUID and
+version:
 
 ```json
 {

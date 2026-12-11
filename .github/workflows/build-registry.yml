@@ -210,7 +210,7 @@ jobs:
                 --arg pr_url "$PR_URL" \
                 --argjson pr_number "$PR_NUMBER" \
                 --arg created "$PR_CREATED" \
-                '. + {_pr_url: $pr_url, _pr_number: $pr_number, submitted: (if .submitted then .submitted else $created end)}')
+                '(. as $s | del(.version, .schema_url, .spec_url) | . + {versions: [{version: $s.version, schema_url: $s.schema_url, spec_url: $s.spec_url} | with_entries(select(.value != null))]}) + {_pr_url: $pr_url, _pr_number: $pr_number, submitted: (if .submitted then .submitted else $created end)}')
 
               ENTRIES=$(echo "$ENTRIES" | jq ". + [$ENTRY]")
               echo "Added entry: $(echo "$ENTRY" | jq -r '.name')"
@@ -321,7 +321,7 @@ jobs:
             TODAY=$(date -u +%Y-%m-%d)
             jq \
               --arg date "$TODAY" \
-              '.registered = $date | if .maturity then .status_changed = $date else . end' \
+              '(. as $s | del(.version, .schema_url, .spec_url) | . + {versions: [{version: $s.version, schema_url: $s.schema_url, spec_url: $s.spec_url} | with_entries(select(.value != null))]}) | .registered = $date | if .maturity then .status_changed = $date else . end' \
               "$file" > "registry/$UUID.json"
             rm "$file"
             MOVED=$((MOVED + 1))

@@ -8,7 +8,7 @@ which is the authoritative reference for convention format requirements.
 ## Core principles
 
 **Be specific.** A convention should encode one coherent thing. Coordinate
-reference systems, multiscale image pyramids, and time metadata are each
+reference systems, multi-language attributes, and license metadata are each
 their own convention — not one combined specification. Focused conventions
 are easier to implement, easier to compose, and easier to version independently.
 
@@ -57,8 +57,8 @@ the two within a single convention.
 ## JSON Schema
 
 Your convention must have a JSON schema. The schema should validate the
-convention's attributes as they appear in a Zarr store's metadata — not
-the registry entry format, which is a separate schema.
+convention's attributes as they appear in a Zarr store's metadata (not
+the registry entry format, which is a separate schema).
 
 Any JSON Schema draft version is acceptable. Use whichever draft is best
 supported by the tooling your community uses. Common choices are:
@@ -72,7 +72,9 @@ schema's `$schema` field.
 
 ## Versioning
 
-Use semantic versioning (`MAJOR.MINOR.PATCH`):
+Versioning is optional but RECOMMENDED, especially for conventions that
+(are expected to) update with new functionality. Use of semantic versioning
+(`MAJOR.MINOR.PATCH`) is recommended:
 
 - `PATCH` — backwards-compatible fixes, clarifications, editorial changes
 - `MINOR` — backwards-compatible additions, new optional attributes
