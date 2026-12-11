@@ -1,0 +1,23 @@
+{
+  "uuid": "9f1dee1e-fba7-41ca-b2e5-75bf8b7fb18a",
+  "name": "my-convention",
+  "namespace": {
+    "style": "prefixed",
+    "key": "myconv:"
+  },
+  "title": "My Convention — Full Human-Readable Title",
+  "description": "One paragraph describing what this convention encodes and why it exists.",
+  "version": "v0.1",
+  "schema_url": "https://raw.githubusercontent.com/your-org/your-repo/v0.1/schema.json",
+  "spec_url": "https://github.com/your-org/your-repo/blob/v0.1/spec.md",
+  "maintainers": [
+    "@your-github-handle"
+  ],
+  "maturity": "proposed",
+  "tags": [
+    "meaning_full_tag",
+    "domain_tag"
+  ],
+  "composes": [],
+  "implementations": []
+}
