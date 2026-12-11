@@ -145,7 +145,8 @@ jobs:
             });
 
   build-staged-catalog:
-    needs: [accept-submissions, stage-submission]
+    # On push, run after build-catalogs: both jobs commit to main and must not run in parallel
+    needs: [accept-submissions, stage-submission, build-catalogs]
     if: always()
     runs-on: ubuntu-latest
     steps:
@@ -277,8 +278,12 @@ jobs:
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add site/staged.json site/catalog.json site/deprecated.json site/assets/search-index.json
           git diff --staged --quiet || git commit -m "Rebuild all catalogs [bot]"
-          git pull --rebase -X theirs origin main
-          git push
+          for attempt in 1 2 3 4 5; do
+            if git pull --rebase -X theirs origin main && git push; then exit 0; fi
+            echo "Push attempt $attempt failed, retrying"
+            sleep $((attempt * 3))
+          done
+          exit 1
 
       - name: Setup Pages
         if: github.event_name == 'pull_request' || github.event_name == 'workflow_dispatch'
@@ -335,8 +340,12 @@ jobs:
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add registry/ submissions/
           git commit -m "Accept submitted conventions [bot]"
-          git pull --rebase -X theirs origin main
-          git push
+          for attempt in 1 2 3 4 5; do
+            if git pull --rebase -X theirs origin main && git push; then exit 0; fi
+            echo "Push attempt $attempt failed, retrying"
+            sleep $((attempt * 3))
+          done
+          exit 1
 
   build-catalogs:
     needs: accept-submissions
@@ -417,12 +426,17 @@ jobs:
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add site/catalog.json site/deprecated.json site/assets/search-index.json
           git diff --staged --quiet || git commit -m "Rebuild catalogs and search index [bot]"
-          git pull --rebase -X theirs origin main
-          git push
+          for attempt in 1 2 3 4 5; do
+            if git pull --rebase -X theirs origin main && git push; then exit 0; fi
+            echo "Push attempt $attempt failed, retrying"
+            sleep $((attempt * 3))
+          done
+          exit 1
 
   deploy-pages:
-    needs: build-catalogs
-    if: github.event_name == 'push'
+    # After build-staged-catalog, so the deployed site includes the rebuilt staged.json
+    needs: [build-catalogs, build-staged-catalog]
+    if: always() && github.event_name == 'push' && needs.build-catalogs.result == 'success'
     runs-on: ubuntu-latest
     environment:
       name: github-pages
