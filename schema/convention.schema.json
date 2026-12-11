@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://raw.githubusercontent.com/pvanlaake/zarr-conventions-registry/main/schema/convention.schema.json",
+  "$id": "https://raw.githubusercontent.com/zarr-conventions/registry/main/schema/convention.schema.json",
   "title": "Zarr Convention Registry Entry",
   "description": "Schema for a registered Zarr convention. One record per convention (UUID); each released version is an entry in 'versions'.",
   "type": "object",

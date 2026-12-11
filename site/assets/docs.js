@@ -1,7 +1,7 @@
 // Renders the Markdown files in site/docs/ on the documentation page.
 // The page is selected with ?p=<name>; in-page anchors work as usual.
 const REPO_BLOB =
-  "https://github.com/pvanlaake/zarr-conventions-registry/blob/main/";
+  "https://github.com/zarr-conventions/registry/blob/main/";
 const DOC_BASE = "site/docs/";
 const PAGES = {
   index: "Overview",

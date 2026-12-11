@@ -24,7 +24,7 @@ for as long as the registry exists.
 ## Browsing
 
 The human-readable view of the registry is at:
-[pvanlaake.github.io/zarr-conventions-registry](https://pvanlaake.github.io/zarr-conventions-registry)
+[zarr-conventions.github.io/registry](https://zarr-conventions.github.io/registry)
 
 The machine-readable catalog is at:
-[pvanlaake.github.io/zarr-conventions-registry/catalog.json](https://pvanlaake.github.io/zarr-conventions-registry/catalog.json)
+[zarr-conventions.github.io/registry/catalog.json](https://zarr-conventions.github.io/registry/catalog.json)

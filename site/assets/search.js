@@ -219,7 +219,7 @@ function renderCard(entry) {
 
   const prLink = config.showPrLink
     ? `<a class="card-pr-link"
-          href="${esc(entry._pr_url || "https://github.com/pvanlaake/zarr-conventions-registry/pulls?q=is%3Apr+is%3Aopen+" + entry.uuid)}"
+          href="${esc(entry._pr_url || "https://github.com/zarr-conventions/registry/pulls?q=is%3Apr+is%3Aopen+" + entry.uuid)}"
           target="_blank" rel="noopener"
           onclick="event.stopPropagation()">
           Review on GitHub →
@@ -361,7 +361,7 @@ function openModal(entry, addToStack = true) {
              : ""
          }
          <p style="margin-top:0.5rem">
-           <a href="${esc(entry._pr_url || "https://github.com/pvanlaake/zarr-conventions-registry/pulls?q=is%3Apr+is%3Aopen+" + entry.uuid)}"
+           <a href="${esc(entry._pr_url || "https://github.com/zarr-conventions/registry/pulls?q=is%3Apr+is%3Aopen+" + entry.uuid)}"
              target="_blank" rel="noopener">
              View PR and leave comments on GitHub →
            </a>

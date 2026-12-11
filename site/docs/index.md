@@ -22,16 +22,16 @@ one or more convention identifiers.
 
 The registry has three sections:
 
-**[Registered](https://pvanlaake.github.io/zarr-conventions-registry/index.html)**
+**[Registered](https://zarr-conventions.github.io/registry/index.html)**
 — conventions that have completed the community review process and are
 accepted into the registry. Registration is a stable reference, not a quality
 certificate (see [Status of the registry](#status-of-the-registry)).
 
-**[Staged](https://pvanlaake.github.io/zarr-conventions-registry/staged.html)**
+**[Staged](https://zarr-conventions.github.io/registry/staged.html)**
 — conventions currently under community review. The review period is 14 days
 from submission. Anyone can comment on a staged submission via its GitHub PR.
 
-**[Deprecated](https://pvanlaake.github.io/zarr-conventions-registry/deprecated.html)**
+**[Deprecated](https://zarr-conventions.github.io/registry/deprecated.html)**
 — conventions that are no longer recommended but remain permanently in the
 registry to support existing datasets. Deprecated conventions include a
 reference to their successor where one exists.
@@ -112,4 +112,4 @@ providing a stable, platform-independent reference that will remain resolvable
 independently of GitHub.
 
 The machine-readable catalog is available at:
-[catalog.json](https://pvanlaake.github.io/zarr-conventions-registry/catalog.json)
+[catalog.json](https://zarr-conventions.github.io/registry/catalog.json)

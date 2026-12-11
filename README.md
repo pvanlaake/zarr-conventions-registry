@@ -3,7 +3,7 @@
 A community registry of conventions for Zarr arrays and groups, governed by
 the [ZEP0011](https://zarr.dev/zeps/active/ZEP0011.html) framework.
 
-🌐 **[Browse the registry](https://pvanlaake.github.io/zarr-conventions-registry)**
+🌐 **[Browse the registry](https://zarr-conventions.github.io/registry)**
 
 ## What is this?
 
@@ -23,9 +23,9 @@ This registry provides:
 
 | Page                                                                                | Description            |
 | ----------------------------------------------------------------------------------- | ---------------------- |
-| [Registered](https://pvanlaake.github.io/zarr-conventions-registry/index.html)      | Accepted conventions   |
-| [Staged](https://pvanlaake.github.io/zarr-conventions-registry/staged.html)         | Under community review |
-| [Deprecated](https://pvanlaake.github.io/zarr-conventions-registry/deprecated.html) | No longer recommended  |
+| [Registered](https://zarr-conventions.github.io/registry/index.html)      | Accepted conventions   |
+| [Staged](https://zarr-conventions.github.io/registry/staged.html)         | Under community review |
+| [Deprecated](https://zarr-conventions.github.io/registry/deprecated.html) | No longer recommended  |
 
 ## Register a convention
 
@@ -45,14 +45,14 @@ In brief:
 The registry is available as a JSON feed for use in tooling:
 
 ```
-https://pvanlaake.github.io/zarr-conventions-registry/catalog.json
+https://zarr-conventions.github.io/registry/catalog.json
 ```
 
 The catalog includes all registered, non-deprecated conventions with
 `used_by` relationships computed automatically from `composes` declarations.
 Separate feeds are available for
-[staged](https://pvanlaake.github.io/zarr-conventions-registry/staged.json) and
-[deprecated](https://pvanlaake.github.io/zarr-conventions-registry/deprecated.json)
+[staged](https://zarr-conventions.github.io/registry/staged.json) and
+[deprecated](https://zarr-conventions.github.io/registry/deprecated.json)
 conventions.
 
 ## Documentation
@@ -67,7 +67,7 @@ conventions.
 ## Repository structure
 
 ```
-zarr-conventions-registry/
+registry/
 ├── schema/                  # JSON schema for registry entries
 ├── submissions/             # Conventions awaiting review (PRs land here)
 ├── registry/                # Accepted conventions (permanent, append-only)
