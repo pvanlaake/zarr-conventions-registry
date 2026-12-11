@@ -112,6 +112,38 @@ jobs:
             done
           done
 
+      - name: Check versions
+        if: steps.changed.outputs.new_submissions != ''
+        run: |
+          for file in ${{ steps.changed.outputs.new_submissions }}; do
+            node -e "
+              const fs = require('fs');
+              const e = JSON.parse(fs.readFileSync('$file', 'utf8'));
+              const v = e.versions;
+              const labels = v.map(x => x.version);
+              const urls = v.map(x => x.schema_url);
+              const errs = [];
+              if (v.some(x => x.version === undefined) && v.length > 1)
+                errs.push('an unversioned convention must have exactly one entry in versions, without a version label');
+              if (new Set(labels).size !== labels.length) errs.push('version labels must be unique');
+              if (new Set(urls).size !== urls.length) errs.push('schema_url values must be unique');
+              if (errs.length) { errs.forEach(m => console.error('ERROR: ' + m)); process.exit(1); }
+              console.log('Versions OK.');
+            "
+          done
+
+      - name: Check schema_url uniqueness
+        if: steps.changed.outputs.new_submissions != ''
+        run: |
+          for file in ${{ steps.changed.outputs.new_submissions }}; do
+            for url in $(jq -r '.versions[].schema_url' "$file"); do
+              if jq -e --arg u "$url" 'any(.versions[]; .schema_url == $u)' registry/*.json > /dev/null 2>&1; then
+                echo "ERROR: schema_url $url is already registered by another convention"
+                exit 1
+              fi
+            done
+          done
+
       - name: Check UUID uniqueness
         if: steps.changed.outputs.new_submissions != ''
         run: |
@@ -147,7 +179,7 @@ jobs:
       - name: Check only permitted fields modified
         if: steps.changed.outputs.modified_registry != ''
         run: |
-          PERMITTED="maintainers tags implementations doi version maturity supersedes"
+          PERMITTED="maintainers tags implementations doi versions maturity supersedes"
           for file in ${{ steps.changed.outputs.modified_registry }}; do
             UUID=$(basename "$file" .json)
             # Get the base version of the file
@@ -170,7 +202,7 @@ jobs:
               const forbidden = changed.filter(k => !permitted.includes(k));
               if (forbidden.length > 0) {
                 console.error('ERROR: The following fields may not be modified in an existing registry entry: ' + forbidden.join(', '));
-                console.error('Material changes (name, namespace, spec_url, schema_url, description, composes) require a new convention entry with a new UUID.');
+                console.error('The identity of a convention (uuid, name, namespace, description, composes) cannot change. New versions are added to \"versions\"; a genuinely different convention needs a new entry with a new UUID.');
                 process.exit(1);
               }
               console.log('Changed fields: ' + (changed.join(', ') || 'none'));
@@ -189,31 +221,38 @@ jobs:
             fi
           done
 
-      - name: Check major version not bumped
+      - name: Check versions are append-only
         if: steps.changed.outputs.modified_registry != ''
         run: |
           for file in ${{ steps.changed.outputs.modified_registry }}; do
             git show origin/${{ github.base_ref }}:"$file" > /tmp/base.json 2>/dev/null || continue
             node -e "
-              const base = JSON.parse(require('fs').readFileSync('/tmp/base.json'));
-              const head = JSON.parse(require('fs').readFileSync('$file'));
-              const baseVer = base.version;
-              const headVer = head.version;
-              if (!baseVer || !headVer) process.exit(0);
-              const semver = v => {
-                const m = v.match(/^(\d+)\.(\d+)\.(\d+)/);
-                return m ? { major: +m[1], minor: +m[2], patch: +m[3] } : null;
-              };
-              const b = semver(baseVer);
-              const h = semver(headVer);
-              if (!b || !h) process.exit(0);
-              if (h.major > b.major) {
-                console.error('ERROR: Major version bump from ' + baseVer + ' to ' + headVer + ' is not permitted.');
-                console.error('A major version change requires a new convention entry with a new UUID.');
-                process.exit(1);
-              }
-              console.log('Version check passed: ' + baseVer + ' -> ' + headVer);
+              const fs = require('fs');
+              const base = JSON.parse(fs.readFileSync('/tmp/base.json')).versions || [];
+              const head = JSON.parse(fs.readFileSync('$file')).versions || [];
+              const errs = [];
+              base.forEach((b, i) => {
+                if (JSON.stringify(b) !== JSON.stringify(head[i]))
+                  errs.push('existing version entry ' + (b.version || '(unversioned)') + ' was changed or removed');
+              });
+              const added = head.slice(base.length);
+              if (added.length > 0 && (added.some(x => x.version === undefined) || base.some(x => x.version === undefined)))
+                errs.push('additional versions require a version label on every entry, including the existing one; an unversioned convention is registered as a new convention only if it is incompatible');
+              const labels = head.map(x => x.version), urls = head.map(x => x.schema_url);
+              if (new Set(labels).size !== labels.length) errs.push('version labels must be unique');
+              if (new Set(urls).size !== urls.length) errs.push('schema_url values must be unique');
+              if (errs.length) { errs.forEach(m => console.error('ERROR: ' + m)); process.exit(1); }
+              console.log('Versions OK: ' + (added.length) + ' added.');
             "
+            # schema_url of added versions must not be used by another convention
+            OTHERS=$(ls registry/*.json | grep -vx "$file" || true)
+            [ -n "$OTHERS" ] || continue
+            for url in $(jq -r '.versions[].schema_url' "$file"); do
+              if jq -e --arg u "$url" 'any(.versions[]; .schema_url == $u)' $OTHERS > /dev/null 2>&1; then
+                echo "ERROR: schema_url $url is already registered by another convention"
+                exit 1
+              fi
+            done
           done
 
       - name: Validate modified registry entries against schema

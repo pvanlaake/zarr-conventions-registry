@@ -8,8 +8,12 @@
     },
     "title": "External Reference Convention",
     "description": "This convention defines a mechanism to reference external node from the attributes of a referencing node (array or group). \"External\" means that the referenced node is defined elsewhere in the store of the referencing node or in another store. The referenced object may be an array, a group, or an item in a zarr.json file.",
-    "spec_url": "https://raw.githubusercontent.com/R-CF/zarr_convention_ref/main/README.md",
-    "schema_url": "https://raw.githubusercontent.com/R-CF/zarr_convention_ref/main/schema.json",
+    "versions": [
+      {
+        "schema_url": "https://raw.githubusercontent.com/R-CF/zarr_convention_ref/main/schema.json",
+        "spec_url": "https://raw.githubusercontent.com/R-CF/zarr_convention_ref/main/README.md"
+      }
+    ],
     "maintainers": [
       "@pvanlaake"
     ],
@@ -18,7 +22,6 @@
       "reference",
       "out-of-group"
     ],
-    "version": null,
     "composes": [],
     "implementations": [
       {
@@ -41,8 +44,13 @@
     },
     "title": "Units of Measure",
     "description": "Units of measurement for Zarr arrays",
-    "spec_url": "https://github.com/clbarnes/zarr-convention-uom/blob/v1/README.md",
-    "schema_url": "https://raw.githubusercontent.com/clbarnes/zarr-convention-uom/refs/tags/v1/schema.json",
+    "versions": [
+      {
+        "version": "v1",
+        "schema_url": "https://raw.githubusercontent.com/clbarnes/zarr-convention-uom/refs/tags/v1/schema.json",
+        "spec_url": "https://github.com/clbarnes/zarr-convention-uom/blob/v1/README.md"
+      }
+    ],
     "maintainers": [
       "@clbarnes"
     ],
@@ -52,7 +60,6 @@
       "units-of-measure",
       "UCUM"
     ],
-    "version": "v1",
     "implementations": [
       {
         "name": "zarrs_conventions_uom",
@@ -77,8 +84,13 @@
     },
     "title": "Geospatial Projection Attribute Extension for Zarr",
     "description": "This convention defines properties that encode datum and coordinate reference system (CRS) information for geospatial data.",
-    "spec_url": "https://github.com/zarr-conventions/proj/blob/v0.1/README.md",
-    "schema_url": "https://raw.githubusercontent.com/zarr-conventions/proj/refs/tags/v0.1/schema.json",
+    "versions": [
+      {
+        "version": "v0.1",
+        "schema_url": "https://raw.githubusercontent.com/zarr-conventions/proj/refs/tags/v0.1/schema.json",
+        "spec_url": "https://github.com/zarr-conventions/proj/blob/v0.1/README.md"
+      }
+    ],
     "maintainers": [
       "@emmanuelmathot",
       "@maxrjones"
@@ -88,7 +100,6 @@
       "geospatial",
       "CRS"
     ],
-    "version": "v0.1",
     "implementations": [],
     "registered": "2026-07-31",
     "status_changed": "2026-07-31",
@@ -105,8 +116,12 @@
     },
     "title": "Coordinate Set Convention",
     "description": "Encodes the coordinate structure of a Zarr array following the CF Metadata Conventions model. Supports Cartesian, curvilinear, and parametric coordinate sets including auxiliary coordinate variables, bounds, formula terms, and CF coordinate typing. Designed to be composed with other conventions for CRS, projection, and domain-specific metadata.",
-    "spec_url": "https://github.com/R-CF/zarr_conventions_cs/blob/main/README.md",
-    "schema_url": "https://raw.githubusercontent.com/R-CF/zarr_conventions_cs/main/schema/cs.schema.json",
+    "versions": [
+      {
+        "schema_url": "https://raw.githubusercontent.com/R-CF/zarr_conventions_cs/main/schema/cs.schema.json",
+        "spec_url": "https://github.com/R-CF/zarr_conventions_cs/blob/main/README.md"
+      }
+    ],
     "maintainers": [
       "@pvanlaake"
     ],
@@ -120,7 +135,6 @@
       "climate",
       "weather"
     ],
-    "version": null,
     "implementations": [
       {
         "name": "geozarr",
@@ -151,8 +165,13 @@
     },
     "title": "Spatial Convention",
     "description": "Spatial coordinate information",
-    "spec_url": "https://github.com/zarr-conventions/spatial/blob/v0.1/README.md",
-    "schema_url": "https://raw.githubusercontent.com/zarr-conventions/spatial/refs/tags/v0.1/schema.json",
+    "versions": [
+      {
+        "version": "v0.1",
+        "schema_url": "https://raw.githubusercontent.com/zarr-conventions/spatial/refs/tags/v0.1/schema.json",
+        "spec_url": "https://github.com/zarr-conventions/spatial/blob/v0.1/README.md"
+      }
+    ],
     "maintainers": [
       "@maxrjones",
       "@emmanuelmathot",
@@ -163,7 +182,6 @@
       "geospatial",
       "coordinates"
     ],
-    "version": "v0.1",
     "implementations": [],
     "registered": "2026-08-02",
     "status_changed": "2026-08-02",
@@ -178,8 +196,12 @@
     },
     "title": "Language Localization Convention for Zarr",
     "description": "This convention lets a Zarr node carry its natural-language attribute values in several languages. It encodes the language localisation package of the ISO 19115-1 conceptual model.",
-    "spec_url": "https://github.com/R-CF/zarr_convention_lan/blob/main/README.md",
-    "schema_url": "https://github.com/R-CF/zarr_convention_lan/blob/main/schema.json",
+    "versions": [
+      {
+        "schema_url": "https://github.com/R-CF/zarr_convention_lan/blob/main/schema.json",
+        "spec_url": "https://github.com/R-CF/zarr_convention_lan/blob/main/README.md"
+      }
+    ],
     "maintainers": [
       "@pvanlaake"
     ],
@@ -188,7 +210,6 @@
       "localisation",
       "attributes"
     ],
-    "version": null,
     "composes": [],
     "implementations": [],
     "registered": "2026-12-10",

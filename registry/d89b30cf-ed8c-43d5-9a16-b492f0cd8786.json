@@ -7,12 +7,20 @@
   },
   "title": "External Reference Convention",
   "description": "This convention defines a mechanism to reference external node from the attributes of a referencing node (array or group). \"External\" means that the referenced node is defined elsewhere in the store of the referencing node or in another store. The referenced object may be an array, a group, or an item in a zarr.json file.",
-  "spec_url": "https://raw.githubusercontent.com/R-CF/zarr_convention_ref/main/README.md",
-  "schema_url": "https://raw.githubusercontent.com/R-CF/zarr_convention_ref/main/schema.json",
-  "maintainers": ["@pvanlaake"],
+  "versions": [
+    {
+      "schema_url": "https://raw.githubusercontent.com/R-CF/zarr_convention_ref/main/schema.json",
+      "spec_url": "https://raw.githubusercontent.com/R-CF/zarr_convention_ref/main/README.md"
+    }
+  ],
+  "maintainers": [
+    "@pvanlaake"
+  ],
   "maturity": "pilot",
-  "tags": ["reference", "out-of-group"],
-  "version": null,
+  "tags": [
+    "reference",
+    "out-of-group"
+  ],
   "composes": [],
   "implementations": [
     {

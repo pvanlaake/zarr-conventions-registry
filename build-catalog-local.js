@@ -14,9 +14,10 @@ const all = loadDir("registry");
 
 const usedBy = {};
 all.forEach((e) => {
-  (e.composes || []).forEach((uuid) => {
+  (e.composes || []).forEach((ref) => {
+    const uuid = ref.slice(0, 36);
     if (!usedBy[uuid]) usedBy[uuid] = [];
-    usedBy[uuid].push(e.uuid);
+    if (!usedBy[uuid].includes(e.uuid)) usedBy[uuid].push(e.uuid);
   });
 });
 

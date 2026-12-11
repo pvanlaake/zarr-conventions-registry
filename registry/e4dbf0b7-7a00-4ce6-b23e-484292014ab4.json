@@ -7,9 +7,15 @@
   },
   "title": "Coordinate Set Convention",
   "description": "Encodes the coordinate structure of a Zarr array following the CF Metadata Conventions model. Supports Cartesian, curvilinear, and parametric coordinate sets including auxiliary coordinate variables, bounds, formula terms, and CF coordinate typing. Designed to be composed with other conventions for CRS, projection, and domain-specific metadata.",
-  "spec_url": "https://github.com/R-CF/zarr_conventions_cs/blob/main/README.md",
-  "schema_url": "https://raw.githubusercontent.com/R-CF/zarr_conventions_cs/main/schema/cs.schema.json",
-  "maintainers": ["@pvanlaake"],
+  "versions": [
+    {
+      "schema_url": "https://raw.githubusercontent.com/R-CF/zarr_conventions_cs/main/schema/cs.schema.json",
+      "spec_url": "https://github.com/R-CF/zarr_conventions_cs/blob/main/README.md"
+    }
+  ],
+  "maintainers": [
+    "@pvanlaake"
+  ],
   "maturity": "pilot",
   "tags": [
     "coordinates",
@@ -20,7 +26,6 @@
     "climate",
     "weather"
   ],
-  "version": null,
   "implementations": [
     {
       "name": "geozarr",

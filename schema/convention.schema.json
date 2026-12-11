@@ -2,23 +2,21 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://raw.githubusercontent.com/pvanlaake/zarr-conventions-registry/main/schema/convention.schema.json",
   "title": "Zarr Convention Registry Entry",
-  "description": "Schema for a registered Zarr convention entry",
+  "description": "Schema for a registered Zarr convention. One record per convention (UUID); each released version is an entry in 'versions'.",
   "type": "object",
   "required": [
     "uuid",
     "name",
     "namespace",
     "description",
-    "spec_url",
-    "schema_url",
+    "versions",
     "maintainers"
   ],
   "additionalProperties": false,
   "properties": {
     "uuid": {
-      "type": "string",
-      "format": "uuid",
-      "description": "Permanent, immutable UUID identifier for this convention"
+      "$ref": "#/$defs/uuid",
+      "description": "Permanent, immutable UUID identifier of this convention, assigned by the convention author. A new UUID is only for a new convention; new versions of a convention are added to 'versions'"
     },
     "name": {
       "type": "string",
@@ -29,12 +27,18 @@
     "namespace": {
       "type": "object",
       "description": "Describes how the convention exposes its attributes in Zarr metadata",
-      "required": ["style", "key"],
+      "required": [
+        "style",
+        "key"
+      ],
       "additionalProperties": false,
       "properties": {
         "style": {
           "type": "string",
-          "enum": ["prefixed", "nested"],
+          "enum": [
+            "prefixed",
+            "nested"
+          ],
           "description": "prefixed: attributes use a namespace prefix and colon separator; nested: attributes are grouped under a single top-level key"
         },
         "key": {
@@ -57,15 +61,34 @@
       "maxLength": 1024,
       "description": "Short description of what the convention encodes, one paragraph"
     },
-    "spec_url": {
-      "type": "string",
-      "format": "uri",
-      "description": "URL of the authoritative specification document"
-    },
-    "schema_url": {
-      "type": "string",
-      "format": "uri",
-      "description": "URL of the JSON schema for this convention"
+    "versions": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "description": "Released versions of the convention, append-only. A versioned convention has one entry per version, each with a distinct version label and schema_url. An unversioned convention has exactly one entry without 'version'",
+      "items": {
+        "type": "object",
+        "required": [
+          "schema_url",
+          "spec_url"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "version": {
+            "$ref": "#/$defs/version"
+          },
+          "schema_url": {
+            "type": "string",
+            "format": "uri",
+            "description": "URL of the JSON schema of this version (permanent reference: a tag or commit, not a moving branch)"
+          },
+          "spec_url": {
+            "type": "string",
+            "format": "uri",
+            "description": "URL of the specification document of this version"
+          }
+        }
+      }
     },
     "maintainers": {
       "type": "array",
@@ -78,20 +101,28 @@
     },
     "maturity": {
       "type": "string",
-      "enum": ["proposed", "pilot", "candidate", "stable", "deprecated"],
+      "enum": [
+        "proposed",
+        "pilot",
+        "candidate",
+        "stable",
+        "deprecated"
+      ],
       "description": "Maturity level using the zarr-conventions-spec tiers"
     },
     "doi": {
-      "type": ["string", "null"],
+      "type": [
+        "string",
+        "null"
+      ],
       "pattern": "^10\\.\\d{4,}(\\.\\d+)*/.*$",
       "description": "DOI of the archived stable specification, issuer at author's discretion; required at Stable maturity, otherwise null or omitted"
     },
     "composes": {
       "type": "array",
-      "description": "UUIDs of conventions composed by this convention",
+      "description": "Conventions composed by this convention: a UUID (any version) or '{uuid}_{version}' (a specific version)",
       "items": {
-        "type": "string",
-        "format": "uuid"
+        "$ref": "#/$defs/convention_ref"
       },
       "uniqueItems": true
     },
@@ -105,25 +136,15 @@
       "uniqueItems": true,
       "description": "Domain and topic tags for discovery, e.g. ['geospatial', 'coordinates', 'CF']"
     },
-    "version": {
-      "type": ["string", "null"],
-      "description": "Current version string if the convention is versioned, null otherwise"
-    },
-    "version_history": {
-      "type": "array",
-      "description": "UUIDs of prior versions of this convention, in reverse chronological order",
-      "items": {
-        "type": "string",
-        "format": "uuid"
-      },
-      "uniqueItems": true
-    },
     "implementations": {
       "type": "array",
       "description": "Links to known implementations (other than conventions composing this convention)",
       "items": {
         "type": "object",
-        "required": ["name", "url"],
+        "required": [
+          "name",
+          "url"
+        ],
         "additionalProperties": false,
         "properties": {
           "name": {
@@ -152,6 +173,27 @@
       "type": "string",
       "format": "date",
       "description": "Date of most recent maturity status change, updated by the registry CDG"
+    },
+    "supersedes": {
+      "$ref": "#/$defs/uuid",
+      "description": "UUID of a different, registered convention that this convention replaces"
+    }
+  },
+  "$defs": {
+    "uuid": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$",
+      "description": "Lowercase RFC 9562 UUID"
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^[0-9A-Za-z][0-9A-Za-z.+-]*$",
+      "description": "Version label of the convention, as it appears in the schema_url of that version. Must not contain underscores"
+    },
+    "convention_ref": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}(_[0-9A-Za-z][0-9A-Za-z.+-]*)?$",
+      "description": "Reference to a convention: a UUID (the convention, any version) or '{uuid}_{version}' (a specific version)"
     }
   }
 }

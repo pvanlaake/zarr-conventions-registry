@@ -15,7 +15,7 @@ Select the type of PR by deleting the sections that do not apply.
 - [ ] I have generated a UUID and used it as both the filename and the `uuid` field
 - [ ] The file is in `submissions/` and named `{uuid}.json`
 - [ ] The file validates against `schema/convention.schema.json`
-- [ ] `spec_url` and `schema_url` point to publicly accessible, stable URLs
+- [ ] The `spec_url` and `schema_url` of every entry in `versions` point to publicly accessible, permanent URLs (a release tag or commit)
 - [ ] `namespace.key` does not conflict with any existing registered convention
 - [ ] I have not set `registered` or `status_changed` (these are set by the CDG on merge)
 - [ ] I have read the [registration guidelines](../submissions/README.md)
@@ -41,9 +41,9 @@ If it supersedes an existing convention, include the UUID in the `supersedes` fi
 
 ### Checklist
 
-- [ ] Only permitted fields are modified: `maintainers`, `tags`, `implementations`, `doi`, `version` (minor/patch only), `maturity`, `supersedes`
+- [ ] Only permitted fields are modified: `maintainers`, `tags`, `implementations`, `doi`, `versions` (append only), `maturity`, `supersedes`
 - [ ] If modifying `maintainers`, at least one maintainer remains
-- [ ] If modifying `version`, the major version is unchanged
+- [ ] If modifying `versions`, existing entries are unchanged and the new `schema_url` is not used by another convention
 - [ ] The file still validates against `schema/convention.schema.json`
 
 ### Reason for modification

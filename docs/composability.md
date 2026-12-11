@@ -86,8 +86,10 @@ When a convention declares a version, semantic versioning rules apply:
 - A reader implementing version `1.x.y` cannot safely read data written
   with version `2.0.0` — a major version change is a breaking change.
 
-Data producers should include the schema URL inclusive of the version in the
-`zarr_conventions` attribute where precision matters:
+The version of a convention is not a field of the `zarr_conventions` entry; it
+is carried by the schema URL. Data producers should therefore include the
+versioned schema URL in the attribute where precision matters. The registry
+maps that URL to the convention's UUID and version:
 
 ```json
 {

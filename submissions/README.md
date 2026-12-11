@@ -57,8 +57,13 @@ Use the template below, filling in all mandatory fields.
   },
   "title": "My Convention — Full Human-Readable Title",
   "description": "One paragraph describing what this convention encodes and why it exists.",
-  "spec_url": "https://github.com/your-org/your-repo/blob/main/spec.md",
-  "schema_url": "https://raw.githubusercontent.com/your-org/your-repo/main/schema.json",
+  "versions": [
+    {
+      "version": "v0.1",
+      "schema_url": "https://raw.githubusercontent.com/your-org/your-repo/v0.1/schema.json",
+      "spec_url": "https://github.com/your-org/your-repo/blob/v0.1/spec.md"
+    }
+  ],
   "maintainers": [
     "@your-github-handle"
   ],
@@ -67,19 +72,25 @@ Use the template below, filling in all mandatory fields.
     "meaning_full_tag",
     "domain_tag"
   ],
-  "version": null,
   "composes": [],
   "implementations": []
 }
 ```
 
-**Mandatory fields:** `uuid`, `name`, `namespace`, `description`, `spec_url`,
-`schema_url`, `maintainers`.
+**Mandatory fields:** `uuid`, `name`, `namespace`, `description`, `versions`,
+`maintainers`.
+
+`versions` lists the released versions of the convention. Each entry has a
+`schema_url` and a `spec_url`, and a `version` label if the convention is
+versioned; the label must match the version in the schema URL. An unversioned
+convention has one entry without a `version` label. Use permanent URLs (a
+release tag or commit) and make each `schema_url` unique in the registry.
 
 **Do not set** `registered` or `status_changed` — these are added by the CDG on merge.
 
 If your convention uses other conventions, enter the UUIDs of those other conventions
-in the `composes` field as a comma-separated list of double-quoted UUIDs.
+in the `composes` field as a comma-separated list of double-quoted UUIDs. Use
+`{uuid}_{version}` to require a specific version of a composed convention.
 
 If your convention already has some implementations (tools or publicly accessible
 data sets) enter them under `implementations` using a comma-sparated list of code blocks
@@ -184,12 +195,14 @@ in `registry/` directly. Only the following fields may be modified:
 | `tags`            | Free to update                                                         |
 | `implementations` | Add or remove implementation links                                     |
 | `doi`             | Add or update persistent identifier                                    |
-| `version`         | Minor and patch increments only — major version requires a new UUID    |
+| `versions`        | Append new versions only; existing entries cannot change or be removed |
 | `maturity`        | With appropriate evidence; deprecation requires `maturity: deprecated` |
 | `supersedes`      | UUID of the convention this one supersedes                             |
 
-Changes to `uuid`, `name`, `namespace`, `spec_url`, `schema_url`, `description`,
-or `composes` are considered material changes and require a new convention entry.
+Changes to `uuid`, `name`, `namespace`, `description`, or `composes` are
+considered material changes and require a new convention entry. A new UUID is
+only for a new convention; a new version of an existing convention, including a
+breaking one, is added to `versions`.
 
 ## Questions
 

@@ -7,12 +7,23 @@
   },
   "title": "Spatial Convention",
   "description": "Spatial coordinate information",
-  "spec_url": "https://github.com/zarr-conventions/spatial/blob/v0.1/README.md",
-  "schema_url": "https://raw.githubusercontent.com/zarr-conventions/spatial/refs/tags/v0.1/schema.json",
-  "maintainers": ["@maxrjones", "@emmanuelmathot", "@kylebarron"],
+  "versions": [
+    {
+      "version": "v0.1",
+      "schema_url": "https://raw.githubusercontent.com/zarr-conventions/spatial/refs/tags/v0.1/schema.json",
+      "spec_url": "https://github.com/zarr-conventions/spatial/blob/v0.1/README.md"
+    }
+  ],
+  "maintainers": [
+    "@maxrjones",
+    "@emmanuelmathot",
+    "@kylebarron"
+  ],
   "maturity": "stable",
-  "tags": ["geospatial", "coordinates"],
-  "version": "v0.1",
+  "tags": [
+    "geospatial",
+    "coordinates"
+  ],
   "implementations": [],
   "registered": "2026-08-02",
   "status_changed": "2026-08-02"

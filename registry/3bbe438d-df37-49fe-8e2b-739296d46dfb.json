@@ -7,12 +7,22 @@
   },
   "title": "Units of Measure",
   "description": "Units of measurement for Zarr arrays",
-  "spec_url": "https://github.com/clbarnes/zarr-convention-uom/blob/v1/README.md",
-  "schema_url": "https://raw.githubusercontent.com/clbarnes/zarr-convention-uom/refs/tags/v1/schema.json",
-  "maintainers": ["@clbarnes"],
+  "versions": [
+    {
+      "version": "v1",
+      "schema_url": "https://raw.githubusercontent.com/clbarnes/zarr-convention-uom/refs/tags/v1/schema.json",
+      "spec_url": "https://github.com/clbarnes/zarr-convention-uom/blob/v1/README.md"
+    }
+  ],
+  "maintainers": [
+    "@clbarnes"
+  ],
   "maturity": "pilot",
-  "tags": ["units", "units-of-measure", "UCUM"],
-  "version": "v1",
+  "tags": [
+    "units",
+    "units-of-measure",
+    "UCUM"
+  ],
   "implementations": [
     {
       "name": "zarrs_conventions_uom",

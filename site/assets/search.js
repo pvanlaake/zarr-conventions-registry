@@ -284,8 +284,10 @@ function openModal(entry, addToStack = true) {
   const composesHTML =
     (entry.composes || []).length > 0
       ? entry.composes
-          .map((uuid) => {
-            const name = nameIndex[uuid] || uuid;
+          .map((ref) => {
+            const uuid = ref.slice(0, 36);
+            const ver = ref.slice(37);
+            const name = (nameIndex[uuid] || uuid) + (ver ? " " + ver : "");
             return `<a href="#" class="badge badge-tag badge-link"
                    data-uuid="${esc(uuid)}"
                    onclick="navigateToUuid(event, '${esc(uuid)}')">${esc(name)}</a>`;
@@ -418,28 +420,23 @@ function openModal(entry, addToStack = true) {
       <p>${maintainersHTML}</p>
     </div>
 
-    ${
-      entry.version
-        ? `
     <div class="modal-section">
-      <h3>Version</h3>
-      <p>${esc(entry.version)}</p>
+      <h3>${(entry.versions || []).length > 1 ? "Versions" : "Version"}</h3>
+      ${(entry.versions || [])
+        .map(
+          (v) => `<p>${v.version ? `<strong>${esc(v.version)}</strong> &middot; ` : ""}<a href="${esc(v.spec_url)}" target="_blank" rel="noopener">Specification</a> &middot; <a href="${esc(v.schema_url)}" target="_blank" rel="noopener">JSON Schema</a></p>`,
+        )
+        .join("")}
+    </div>
+
+    ${
+      entry.doi
+        ? `<div class="modal-section">
+      <h3>DOI</h3>
+      <p><a href="https://doi.org/${esc(entry.doi)}" target="_blank" rel="noopener">${esc(entry.doi)}</a></p>
     </div>`
         : ""
     }
-
-    <div class="modal-section">
-      <h3>Links</h3>
-      <div class="modal-links">
-        <a href="${esc(entry.spec_url)}" target="_blank" rel="noopener">Specification</a>
-        <a href="${esc(entry.schema_url)}" target="_blank" rel="noopener">JSON Schema</a>
-        ${
-          entry.doi
-            ? `<a href="https://doi.org/${esc(entry.doi)}" target="_blank" rel="noopener">DOI: ${esc(entry.doi)}</a>`
-            : ""
-        }
-      </div>
-    </div>
 
     ${
       (entry.implementations || []).length > 0

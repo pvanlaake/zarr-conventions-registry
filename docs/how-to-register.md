@@ -33,18 +33,30 @@ URL or a malformed JSON entry, not for design disagreements.
 
 ## Versioning
 
-Conventions are encouraged to use semantic versioning. The registry enforces
-one rule: a major version bump requires a new registry entry. Minor and patch
-version changes may be applied to an existing registry entry via a modification
-PR.
+A convention is identified by its UUID, which is assigned by the convention
+author and never changes. A new UUID is for a new convention only.
 
-The rationale is that a major version change represents a breaking change
-that existing implementers cannot safely upgrade to without review. A new
-registry entry gives the new major version its own identity and allows all
-versions to coexist in the registry.
+Versioning is optional, as in the
+[zarr-conventions specification](https://github.com/zarr-conventions/zarr-conventions-spec).
+A versioned convention carries its version in the schema URL (for example
+`.../v1/schema.json`), and the registry records each released version in the
+`versions` array of the convention's entry: a `version` label with the
+`schema_url` and `spec_url` of that version. Any version, including a new
+major version that breaks compatibility, is added to the existing entry by a
+modification PR. Existing entries in `versions` are never changed or removed.
+The `schema_url` of every version is unique in the registry and should be a
+permanent reference (a release tag or commit), not a moving branch.
+
+A version is referred to as `{uuid}_{version}`; the UUID alone refers to the
+convention, in any version. The registry resolves a `schema_url` found in a
+dataset to its UUID and version. Version labels must not contain underscores.
+
+An unversioned convention has a single entry in `versions`, without a
+`version` label. If an unversioned convention changes incompatibly, register
+the new one as a new convention with a new UUID, as the specification advises.
 
 Versioning is required for a convention to reach Candidate maturity level. A
-Stable maturity level requires the version to be at least "v1.0.0".
+Stable maturity level requires a version of at least "v1.0.0".
 
 ## Superseding a convention
 
@@ -65,10 +77,11 @@ submitted conventions.
 ## Modifying an existing registration
 
 Minor updates — maintainer changes, new implementations, tag adjustments,
-DOI additions, minor/patch version bumps — are handled by a modification PR
+DOI additions, new versions — are handled by a modification PR
 directly against the file in `registry/`. These go through a lighter review:
 automated checks only, auto-merge after 7 days with no objection or
 immediately on CDG approval.
 
-Material changes — name, namespace, spec URL, schema URL, description,
-or composition relationships — require a new convention entry.
+Material changes — name, namespace, description, or composition
+relationships — require a new convention entry. A convention that is really
+a different convention needs its own UUID.
