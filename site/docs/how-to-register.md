@@ -1,7 +1,7 @@
 # How to register a convention
 
 Registration is open to anyone. There is no affiliation requirement.
-The full process is documented in [submissions/README.md](../submissions/README.md),
+The full process is documented in [submissions/README.md](../../submissions/README.md),
 which is the authoritative guide for submitters. This page provides context
 and background.
 

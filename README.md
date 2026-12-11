@@ -59,9 +59,9 @@ conventions.
 
 | Document                                                       | Description                          |
 | -------------------------------------------------------------- | ------------------------------------ |
-| [How to register](docs/how-to-register.md)                     | Registration process and guidance    |
-| [How to write a convention](docs/how-to-write-a-convention.md) | Design principles and worked example |
-| [Composability](docs/composability.md)                         | How conventions interact             |
+| [How to register](site/docs/how-to-register.md)                     | Registration process and guidance    |
+| [How to write a convention](site/docs/how-to-write-a-convention.md) | Design principles and worked example |
+| [Composability](site/docs/composability.md)                         | How conventions interact             |
 | [Registry internals](registry/README.md)                       | How the registry directory works     |
 
 ## Repository structure
@@ -71,7 +71,7 @@ zarr-conventions-registry/
 ├── schema/                  # JSON schema for registry entries
 ├── submissions/             # Conventions awaiting review (PRs land here)
 ├── registry/                # Accepted conventions (permanent, append-only)
-├── docs/                    # Documentation
+├── site/docs/               # Documentation (also served on the site)
 └── site/                    # GitHub Pages site (generated)
 ```
 

@@ -8,7 +8,6 @@ on:
     paths:
       - "registry/**.json"
       - "submissions/**.json"
-      - "docs/**.md"
       - "site/**"
   pull_request:
     types: [opened, reopened, synchronize, labeled]
