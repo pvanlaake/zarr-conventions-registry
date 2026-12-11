@@ -570,8 +570,13 @@ footer {
 .card-pr-link {
   font-size: 0.8rem;
   font-weight: 500;
-  color: var(--color-accent-dark);
   margin-left: auto;
+  display: flex;
+  gap: 0.9rem;
+}
+
+.card-pr-link a {
+  color: var(--color-accent-dark);
 }
 
 /* ── Deprecated card ── */

@@ -217,14 +217,18 @@ function renderCard(entry) {
       ? `<span class="card-namespace">${esc(entry.namespace.key)}</span>`
       : "";
 
-  const prLink = config.showPrLink
-    ? `<a class="card-pr-link"
-          href="${esc(entry._pr_url || "https://github.com/zarr-conventions/registry/pulls?q=is%3Apr+is%3Aopen+" + entry.uuid)}"
-          target="_blank" rel="noopener"
-          onclick="event.stopPropagation()">
-          Review on GitHub →
-       </a>`
-    : "";
+  // On the staged page the card links to what reviewers need: the specification
+  // and the schema of the submitted version. The PR is linked from the modal.
+  const reviewVersion = (entry.versions || []).slice(-1)[0];
+  const prLink =
+    config.showPrLink && reviewVersion
+      ? `<span class="card-pr-link">
+          <a href="${esc(reviewVersion.spec_url)}" target="_blank" rel="noopener"
+             onclick="event.stopPropagation()">Specification →</a>
+          <a href="${esc(reviewVersion.schema_url)}" target="_blank" rel="noopener"
+             onclick="event.stopPropagation()">Schema →</a>
+        </span>`
+      : "";
 
   const daysLeft =
     PAGE === "staged" && entry.submitted
@@ -363,7 +367,7 @@ function openModal(entry, addToStack = true) {
          <p style="margin-top:0.5rem">
            <a href="${esc(entry._pr_url || "https://github.com/zarr-conventions/registry/pulls?q=is%3Apr+is%3Aopen+" + entry.uuid)}"
              target="_blank" rel="noopener">
-             View PR and leave comments on GitHub →
+             Comment on the submission on GitHub (pull request) →
            </a>
          </p>
        </div>`
