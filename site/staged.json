@@ -1,1 +1,39 @@
-[]
+[
+  {
+    "uuid": "d89b30cf-ed8c-43d5-9a16-b492f0cd8786",
+    "name": "ref",
+    "namespace": {
+      "style": "nested",
+      "key": "ref"
+    },
+    "title": "External Reference Convention",
+    "description": "This convention defines a mechanism to reference an external node from the attributes of a referencing node (array or group). \"External\" means that the referenced node is defined elsewhere in the store of the referencing node or in another store. The referenced object may be an array, a group, or an item in a zarr.json file.",
+    "maintainers": [
+      "@pvanlaake"
+    ],
+    "maturity": "pilot",
+    "tags": [
+      "reference",
+      "external_data"
+    ],
+    "composes": [],
+    "implementations": [
+      {
+        "name": "zarr",
+        "description": "R package with full support for Zarr v.3 with domain and convention support",
+        "url": "https://cran.r-project.org/package=zarr",
+        "language": "R"
+      }
+    ],
+    "versions": [
+      {
+        "version": "v2.0.0",
+        "schema_url": "https://raw.githubusercontent.com/R-CF/zarr_convention_ref/refs/tags/v2.0.0/schema.json",
+        "spec_url": "https://github.com/R-CF/zarr_convention_ref/blob/v2.0.0/README.md"
+      }
+    ],
+    "_pr_url": "https://github.com/zarr-conventions/registry/pull/10",
+    "_pr_number": 10,
+    "submitted": "2026-12-12"
+  }
+]
